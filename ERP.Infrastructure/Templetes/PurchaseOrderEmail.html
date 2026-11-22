@@ -1,0 +1,41 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body style="font-family: Arial, sans-serif;
+             font-size: 14px;
+             color: #17231D;">
+
+    <div>
+        <h2>Purchase Order Confirmation</h2>
+
+        <p>Dear {{ToName}},</p>
+
+        <p>
+            A new purchase order
+            <b>PO #{{OrderId}}</b>
+            has been created.
+            The full details are attached as a PDF.
+        </p>
+
+        <ul>
+            <li>
+                <b>Order date:</b> {{OrderDate}}
+            </li>
+
+            <li>
+                <b>Expected delivery:</b> {{ExpectedDelivery}}
+            </li>
+
+            <li>
+                <b>Total amount:</b> {{Total}} EGP
+            </li>
+        </ul>
+
+        <p>Best regards,<br>ERP System</p>
+    </div>
+
+</body>
+</html>
