@@ -3,6 +3,8 @@ using ERP.Application.Features.PurchaseOrder.Command.Update_Purchase_Order;
 using ERP.Application.Features.PurchaseOrder.Command.Update_PurchaseOrder_Status;
 using ERP.Application.Features.PurchaseOrder.Query.GetPurchaseOrderByID;
 using ERP.Application.Features.PurchaseOrder.Query.GetPurchasesOrders;
+using ERP.Application.Features.PurchaseReceipt.Command.ConfirmPurchaseReceipt;
+using ERP.Application.Features.PurchaseReceipt.Command.CreatePurchaseReceipt;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -71,6 +73,32 @@ namespace ERP.Api.Controllers
 
             return result.Match(_ =>NoContent(), Problem);
         }
+
+
+        [HttpPost("Create-PurchaseOrder-Receipt")]
+        public async Task<IActionResult> CreatePurchaseOrderReceipt([FromBody] CreatePurchaseReceiptCommand request , CancellationToken cancellationToken)
+        {
+
+            var command = new CreatePurchaseReceiptCommand(request.PurchaseOrderId,request.Notes,request.ReceiptLines);
+
+            var result = await sender.Send(command, cancellationToken);
+
+            return result.Match(x=>Ok(x), Problem);
+        }
+
+
+        [HttpPost("Confirm-PurchaseOrder-Receipt/{ReceiptId:guid}")]
+        public async Task<IActionResult> ConfirmPurchaseOrderReceipt([FromRoute] Guid ReceiptId , CancellationToken cancellationToken)
+        {
+
+            var command = new ConfirmPurchaseReceiptCommand(ReceiptId);
+
+            var result = await sender.Send(command, cancellationToken);
+
+            return result.Match(Ok, Problem);
+        }
+
+
 
 
 

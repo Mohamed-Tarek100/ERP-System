@@ -461,6 +461,59 @@ namespace ERP.Infrastructure.Migrations
                     b.ToTable("PurchaseOrder");
                 });
 
+            modelBuilder.Entity("ERP.Domain.Features.PurchaseReceipt.PurchaseReceipt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("LastModifiedUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("PurchaseOrderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("ReceiptDate")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("ReceiptNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    SqlServerKeyBuilderExtensions.IsClustered(b.HasKey("Id"), false);
+
+                    b.HasIndex("PurchaseOrderId");
+
+                    b.HasIndex("ReceiptNumber")
+                        .IsUnique();
+
+                    b.ToTable("PurchaseReceipts", (string)null);
+                });
+
             modelBuilder.Entity("ERP.Domain.Features.Supplier.Supplier", b =>
                 {
                     b.Property<Guid>("Id")
@@ -907,6 +960,46 @@ namespace ERP.Infrastructure.Migrations
                     b.Navigation("Lines");
 
                     b.Navigation("Supplier");
+                });
+
+            modelBuilder.Entity("ERP.Domain.Features.PurchaseReceipt.PurchaseReceipt", b =>
+                {
+                    b.HasOne("ERP.Domain.Features.PurchaseOrder.PurchaseOrder", null)
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.OwnsMany("ERP.Domain.Features.PurchaseReceipt.PurchaseReceiptLine", "Lines", b1 =>
+                        {
+                            b1.Property<Guid>("ReceiptId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<int>("PurchaseOrderLineNumber")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int");
+
+                            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<int>("PurchaseOrderLineNumber"));
+
+                            b1.Property<Guid>("ProductId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<int>("QuantityReceived")
+                                .HasColumnType("int");
+
+                            b1.Property<decimal>("UnitCost")
+                                .HasPrecision(18, 2)
+                                .HasColumnType("decimal(18,2)");
+
+                            b1.HasKey("ReceiptId", "PurchaseOrderLineNumber");
+
+                            b1.ToTable("PurchaseReceiptLines", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ReceiptId");
+                        });
+
+                    b.Navigation("Lines");
                 });
 
             modelBuilder.Entity("ERP.Domain.Features.Supplier.Supplier", b =>

@@ -116,6 +116,69 @@ namespace ERP.Domain.Features.PurchaseOrder
         }
 
 
+        public Result<Updated> UpdateReceivingStatus(
+    int totalReceivedQuantity,
+    int totalOrderedQuantity)
+        {
+            if (Status == PurchaseOrderStatus.Cancelled)
+                return PurchaseOrderError.PurchaseOrderCancelled;
+
+            if (totalReceivedQuantity <= 0)
+            {
+                Status = PurchaseOrderStatus.Pending;
+            }
+            else if (totalReceivedQuantity < totalOrderedQuantity)
+            {
+                Status = PurchaseOrderStatus.PartiallyReceived;
+            }
+            else if (totalReceivedQuantity == totalOrderedQuantity)
+            {
+                Status = PurchaseOrderStatus.Recieved;
+            }
+            else
+            {
+                return PurchaseOrderError.OverReceiving;
+            }
+
+            return Result.Result.Updated;
+        }
+
+
+        public Result<Updated> UpdateReceivingStatus(
+    IReadOnlyDictionary<int, int> receivedQuantities)
+        {
+            if (Status == PurchaseOrderStatus.Cancelled)
+                return PurchaseOrderError.PurchaseOrderCancelled;
+
+            var hasReceivedAnyQuantity = false;
+            var allLinesFullyReceived = true;
+
+            foreach (var line in Lines)
+            {
+                var receivedQuantity = receivedQuantities.GetValueOrDefault(
+                    line.LineNumber, 0);
+
+                if (receivedQuantity > line.Quantity)
+                    return PurchaseOrderError.OverReceiving;
+
+                if (receivedQuantity > 0)
+                    hasReceivedAnyQuantity = true;
+
+                if (receivedQuantity < line.Quantity)
+                    allLinesFullyReceived = false;
+            }
+
+            if (!hasReceivedAnyQuantity)
+                Status = PurchaseOrderStatus.Pending;
+
+            else if (allLinesFullyReceived)
+                Status = PurchaseOrderStatus.Recieved;
+
+            else
+                Status = PurchaseOrderStatus.PartiallyReceived;
+
+            return Result.Result.Updated;
+        }
 
     }
 }

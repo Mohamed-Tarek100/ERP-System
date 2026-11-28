@@ -7,6 +7,7 @@ using ERP.Domain.Features.Identity;
 using ERP.Domain.Features.Payment_Terms;
 using ERP.Domain.Features.Product;
 using ERP.Domain.Features.PurchaseOrder;
+using ERP.Domain.Features.PurchaseReceipt;
 using ERP.Domain.Features.Supplier;
 using ERP.Infrastructure.Identity.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -26,6 +27,7 @@ namespace ERP.Infrastructure.Data
         public DbSet<PaymentTerm> PaymentTerm => Set<PaymentTerm>();
         public DbSet<Supplier> Supplier => Set<Supplier>();
         public DbSet<PurchaseOrder> PurchaseOrder => Set<PurchaseOrder>();
+        public DbSet<PurchaseReceipt> PurchaseReceipt => Set<PurchaseReceipt>();
 
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {

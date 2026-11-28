@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
   <Project Path="ERP.Abstractions/ERP.Abstractions.csproj" Id="4bb8a79a-3d32-43f0-96ea-e75c7697c183" />
   <Project Path="ERP.Application/ERP.Application.csproj" />
   <Project Path="ERP.Domain/ERP.Domain.csproj" />

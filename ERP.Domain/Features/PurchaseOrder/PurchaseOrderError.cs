@@ -44,5 +44,11 @@ namespace ERP.Domain.Features.PurchaseOrder
         public static readonly Error NoLinesToSubmit =
             Error.Validation("PurchaseOrder.Submit.NoLines",
                 "Purchase order must have at least one line before submitting.");
+        public static readonly Error PurchaseOrderCancelled =
+            Error.Conflict("PurchaseOrder.Cancelled",
+                "Purchase Order already Cancelled.");
+        public static readonly Error OverReceiving =
+            Error.Validation("PurchaseOrder.Over receiving",
+                "Purchase Order Receipt is Over Receiving Of Products .");
     }
 }

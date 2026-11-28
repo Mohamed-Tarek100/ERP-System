@@ -9,6 +9,7 @@ using ERP.Domain.Features.Identity;
 using ERP.Domain.Features.Payment_Terms;
 using ERP.Domain.Features.Product;
 using ERP.Domain.Features.PurchaseOrder;
+using ERP.Domain.Features.PurchaseReceipt;
 using ERP.Domain.Features.Supplier;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,6 +27,10 @@ namespace ERP.Application.Common.Interfaces
         public DbSet<PaymentTerm> PaymentTerm { get;  }  
         public DbSet<Supplier> Supplier { get;  }  
         public DbSet<PurchaseOrder> PurchaseOrder { get;  }  
+        public DbSet<PurchaseReceipt> PurchaseReceipt { get;  }  
+       
+
+
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);
     }
 }

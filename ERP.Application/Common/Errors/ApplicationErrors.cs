@@ -1,4 +1,4 @@
-﻿using ERP.Domain.Features.Result;
+﻿    using ERP.Domain.Features.Result;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -109,10 +109,54 @@ namespace ERP.Application.Common.Errors
         public static readonly Domain.Features.Result.Error EmailNotFound = Domain.Features.Result.Error.Validation(
             code: "Email.Not Found",
             description: "this email not found");
-       
 
-     
 
- 
+        public static readonly Error PurchaseOrderNotAvailableForReceiving =
+       Error.Validation(
+           code: "PurchaseReceipt.PurchaseOrder.InvalidStatus",
+           description: "Purchase order is not available for receiving.");
+
+        public static readonly Error PurchaseOrderLineNotFound =
+            Error.NotFound(
+                code: "PurchaseReceipt.PurchaseOrderLine.NotFound",
+                description: "Product was not found in the purchase order.");
+
+        public static readonly Error ProductDuplicatedInPurchaseOrder =
+            Error.Validation(
+                code: "PurchaseReceipt.Product.Duplicated",
+                description: "Product exists more than once in the purchase order.");
+
+        public static readonly Error OverReceiving =
+            Error.Validation(
+                code: "PurchaseReceipt.OverReceiving",
+                description: "Received quantity cannot exceed the remaining quantity.");
+
+        public static readonly Error ReceiptMustHaveLines =
+    Error.Validation(
+        code: "PurchaseReceipt.Lines.Required",
+        description: "Purchase receipt must have at least one line.");
+
+        public static readonly Error InvalidQuantity =
+            Error.Validation(
+                code: "PurchaseReceipt.Quantity.Invalid",
+                description: "Received quantity must be greater than zero.");
+
+        public static readonly Error ProductDuplicatedInRequest =
+            Error.Validation(
+                code: "PurchaseReceipt.Request.Product.Duplicated",
+                description: "The same product appears more than once in the request.");
+        public static readonly Error PurchaseReceiptNotFound =
+            Error.Validation(
+                code: "PurchaseReceipt.Not Found",
+                description: "This Purchase Order Receipt Not Found ");
+        public static readonly Error PurchaseReceiptAlreadyConfirmed =
+            Error.Conflict(
+                code: "PurchaseReceipt.Conflict",
+                description: "This Purchase Order Receipt Already Conformed ");
+        public static readonly Error PurchaseReceiptMustHaveLines =
+            Error.Validation(
+                code: "PurchaseReceipt.no Lines",
+                description: "This Purchase Order Receipt Have No lines ");
+
     }
 }
