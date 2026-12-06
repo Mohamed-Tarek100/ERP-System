@@ -158,5 +158,14 @@ namespace ERP.Application.Common.Errors
                 code: "PurchaseReceipt.no Lines",
                 description: "This Purchase Order Receipt Have No lines ");
 
+        public static readonly Error ProjectNameDuplicated =
+            Error.Conflict(
+                code: "Project.Name.Duplicated",
+                description: "This Project Name Is alredy Exist !");
+        public static readonly Error UserNotAuhtorized =
+            Error.Validation(
+                code: "User.Not.Authorized",
+                description: "This User is not authorized for this command");
+
     }
 }

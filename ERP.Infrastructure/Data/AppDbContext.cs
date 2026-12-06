@@ -6,6 +6,7 @@ using ERP.Domain.Features.Employee;
 using ERP.Domain.Features.Identity;
 using ERP.Domain.Features.Payment_Terms;
 using ERP.Domain.Features.Product;
+using ERP.Domain.Features.Project;
 using ERP.Domain.Features.PurchaseOrder;
 using ERP.Domain.Features.PurchaseReceipt;
 using ERP.Domain.Features.Supplier;
@@ -28,6 +29,7 @@ namespace ERP.Infrastructure.Data
         public DbSet<Supplier> Supplier => Set<Supplier>();
         public DbSet<PurchaseOrder> PurchaseOrder => Set<PurchaseOrder>();
         public DbSet<PurchaseReceipt> PurchaseReceipt => Set<PurchaseReceipt>();
+        public DbSet<Project> Project => Set<Project>();
 
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
