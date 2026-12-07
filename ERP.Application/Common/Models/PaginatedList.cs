@@ -12,6 +12,8 @@ namespace ERP.Application.Common.Models
         public int TotalCount { get; init; }
 
         public IReadOnlyCollection<T>? Items { get; init; }
-          
+
+        public bool HasNext => PageNumber < TotalPages;
+
     }
 }

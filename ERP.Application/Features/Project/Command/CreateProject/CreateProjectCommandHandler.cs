@@ -2,6 +2,7 @@
 using ERP.Application.Common.Interfaces;
 using ERP.Application.Features.Project.Dtos;
 using ERP.Domain.Features.Project;
+using ERP.Domain.Features.Project.Events;
 using ERP.Domain.Features.Result;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -57,6 +58,8 @@ namespace ERP.Application.Features.Project.Command.CreateProject
             var result = new ProjectCreationDto(request.Name, request.StartDate, request.DueDate);
 
             await _context.Project.AddAsync(project.Value,cancellationToken);
+
+            project.Value.AddDomainEvent(new ProjectCreated(project.Value.Id,project.Value.Name,project.Value.OwnerId));
 
             await _context.SaveChangesAsync(cancellationToken);
 

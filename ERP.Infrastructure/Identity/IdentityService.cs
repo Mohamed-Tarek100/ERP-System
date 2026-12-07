@@ -3,8 +3,10 @@ using ERP.Application.Common.Interfaces;
 using ERP.Application.Features.Identity;
 using ERP.Application.Features.Identity.Dtos;
 using ERP.Application.Features.Users.Dtos;
+using ERP.Domain.Features.Identity;
 using ERP.Domain.Features.Result;
 using ERP.Infrastructure.BackgroundJobs;
+using ERP.Infrastructure.Data;
 using ERP.Infrastructure.Errors;
 using ERP.Infrastructure.Helpers;
 using ERP.Infrastructure.Identity.Constants;
@@ -33,7 +35,9 @@ namespace ERP.Infrastructure.Identity
         IHttpContextAccessor httpContextAccessor,
         IPermissionService permissionService,
         IEmailBodyBuilder emailBodyBuilder,
-        IBackgroundJobClient jobClient) : IIdentityService
+        IBackgroundJobClient jobClient,
+        RoleManager<ApplicationRole> roleManager,
+        AppDbContext context ) : IIdentityService
     {
         private readonly UserManager<AppUser> _userManager = userManager;
         private readonly SignInManager<AppUser> _signInManager = signInManager;
@@ -45,6 +49,8 @@ namespace ERP.Infrastructure.Identity
         private readonly IEmailBodyBuilder _emailBodyBuilder = emailBodyBuilder;
        
         private readonly IBackgroundJobClient _jobClient = jobClient;
+        private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
+        private readonly AppDbContext _context = context;
 
         public async Task<Result<AppUserDto>> AuthenticateAsync(string email, string Password)
         {
@@ -315,6 +321,23 @@ namespace ERP.Infrastructure.Identity
 
             await _emailNotification.EmailNotificationAsync(user.Email!, "🔗ERP System : Change Password", emailBody);
         }
+
+
+        public async Task<Result<IReadOnlyCollection<string>>> GetUserIdsInRoleAsync(string Role, CancellationToken cancellationToken)
+        {
+            IReadOnlyCollection<string> ids = await (
+                                                      from ur in _context.UserRoles
+                                                      join r in _context.Roles on ur.RoleId equals r.Id
+                                                      where r.Name == Role
+                                                      select ur.UserId
+                                                   ).Distinct().ToListAsync(cancellationToken);
+
+            return ids;
+
+
+        }
+
+
     }
 }
  

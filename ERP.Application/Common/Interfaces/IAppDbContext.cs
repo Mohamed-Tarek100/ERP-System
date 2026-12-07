@@ -6,6 +6,7 @@ using ERP.Domain.Features.Customer;
 using ERP.Domain.Features.Department;
 using ERP.Domain.Features.Employee;
 using ERP.Domain.Features.Identity;
+using ERP.Domain.Features.Notification;
 using ERP.Domain.Features.Payment_Terms;
 using ERP.Domain.Features.Product;
 using ERP.Domain.Features.Project;
@@ -30,6 +31,7 @@ namespace ERP.Application.Common.Interfaces
         public DbSet<PurchaseOrder> PurchaseOrder { get;  }  
         public DbSet<PurchaseReceipt> PurchaseReceipt { get;  }  
         public DbSet<Project> Project { get;  }  
+        public DbSet<Notification> Notification { get;  }  
        
 
 

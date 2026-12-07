@@ -5,6 +5,6 @@ using System.Text;
 
 namespace ERP.Domain.Features.Project.Events
 {
-    public sealed class ProjectCreated : DomainEvent;
+    public sealed class ProjectCreated(Guid ProjectId, string Name, string OwnerId) : DomainEvent;
     
 }
