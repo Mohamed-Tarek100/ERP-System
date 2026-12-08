@@ -1,4 +1,5 @@
-﻿using ERP.Api.Services;
+﻿using ERP.Api.Hub;
+using ERP.Api.Services;
 using ERP.Application.Common.Interfaces;
 
 namespace ERP.Api
@@ -11,7 +12,12 @@ namespace ERP.Api
 
             services.AddCustomProblemDetails()
                     .AddIdentityInfrastructure();
-                    
+
+            services.AddScoped<INotificationPusherRealTime, SignalRNotificationPusher>();
+            services.AddHttpContextAccessor();
+            
+            services.AddScoped<IUser, CurrentUser>();
+
 
             return services;
         }

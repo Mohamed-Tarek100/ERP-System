@@ -23,5 +23,30 @@ namespace ERP.Api.Controllers
             var result = await sender.Send(command, cancellationToken);
             return result.Match(x => Ok(x), Problem);
         }
+
+
+
+
+        [Authorize]
+        [HttpGet("debug-user")]
+        public IActionResult DebugUser()
+        {
+            var user = HttpContext.User;
+
+            return Ok(new
+            {
+                IsAuthenticated = user.Identity?.IsAuthenticated,
+
+                AuthenticationType = user.Identity?.AuthenticationType,
+
+                Claims = user.Claims.Select(c => new
+                {
+                    c.Type,
+                    c.Value
+                })
+            });
+        }
     }
+
+
 }

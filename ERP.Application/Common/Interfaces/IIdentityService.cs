@@ -26,7 +26,7 @@ namespace ERP.Application.Common.Interfaces
         Task<Result>ResetPasswordAsync(string Email,string code,string newPassword);
 
 
-        Task<Result<IReadOnlyCollection<string>>> GetUserIdsInRoleAsync(string Role, CancellationToken cancellationToken);
+        Task<IReadOnlyCollection<string>> GetUserIdsInRoleAsync(string Role, CancellationToken cancellationToken);
 
 
 

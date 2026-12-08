@@ -57,17 +57,19 @@ namespace ERP.Infrastructure.Data
                 .ToList();
 
             var domainEvents = domainEntities
-                .SelectMany(e => e.DomainEvents)
-                .ToList();
+    .SelectMany(e => e.DomainEvents)
+    .ToList();
 
-            foreach (var domainEvent in domainEvents)
-            {
-                await mediator.Publish(domainEvent, cancellationToken);
-            }
-
+            
             foreach (var entity in domainEntities)
             {
                 entity.ClearDomainEvents();
+            }
+
+            
+            foreach (var domainEvent in domainEvents)
+            {
+                await mediator.Publish(domainEvent, cancellationToken);
             }
         }
 

@@ -19,10 +19,7 @@ namespace ERP.Application.Features.Project.Command.CreateProject
                 .WithMessage("Project description is required.");
 
 
-            RuleFor(x => x.OwnerId)
-                .NotEmpty()
-                .WithMessage("Project owner is required.");
-
+            
             RuleFor(x => x.StartDate)
                 .NotEmpty()
                 .WithMessage("Project start date is required.");

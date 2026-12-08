@@ -166,6 +166,10 @@ namespace ERP.Application.Common.Errors
             Error.Validation(
                 code: "User.Not.Authorized",
                 description: "This User is not authorized for this command");
+        public static readonly Error NotificationNotFound =
+            Error.Validation(
+                code: "Notification.NotFound",
+                description: "Notification Is Not Found");
 
     }
 }

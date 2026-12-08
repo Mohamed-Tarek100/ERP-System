@@ -39,7 +39,7 @@ namespace ERP.Application.Features.Project.Command.CreateProject
 
             var ownerId = string.IsNullOrWhiteSpace(request.OwnerId) ? _user.Id : request.OwnerId;
 
-            var isAuthorized =await  _identityService.IsInRoleAsync(request.OwnerId!, "Admin");
+            var isAuthorized =await  _identityService.IsInRoleAsync(ownerId!, "Admin");
             if(!isAuthorized)
             {
                 _logger.LogError("User {id}Is noy authorized", request.OwnerId);

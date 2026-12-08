@@ -1,5 +1,6 @@
 
 using ERP.Api;
+using ERP.Api.Hub;
 using ERP.Application;
 using ERP.Infrastructure;
 using ERP.Infrastructure.Identity.Constants;
@@ -51,6 +52,8 @@ namespace ERP
 
 
             app.MapControllers();
+
+            app.MapHub<NotificationHub>("/hubs/notifications");
 
             app.Run();
         }

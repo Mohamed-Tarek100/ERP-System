@@ -323,7 +323,7 @@ namespace ERP.Infrastructure.Identity
         }
 
 
-        public async Task<Result<IReadOnlyCollection<string>>> GetUserIdsInRoleAsync(string Role, CancellationToken cancellationToken)
+        public async Task <IReadOnlyCollection<string>> GetUserIdsInRoleAsync(string Role, CancellationToken cancellationToken)
         {
             IReadOnlyCollection<string> ids = await (
                                                       from ur in _context.UserRoles
